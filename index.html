@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8fa" />
+  <title>SORTIVA — Your inbox, intelligently organised</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Sortiva home">
+        <span class="brand-mark">s</span><span>SORTIVA</span>
+      </a>
+      <button class="compose-btn" id="composeBtn"><span>＋</span> Compose</button>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="inbox"><span class="nav-icon">▤</span> Smart inbox <span class="nav-count" id="inboxCount">8</span></button>
+        <button class="nav-item" data-view="important"><span class="nav-icon">☆</span> Important</button>
+        <button class="nav-item" data-view="followups"><span class="nav-icon">↗</span> Follow-ups <span class="tiny-dot"></span></button>
+        <button class="nav-item" data-view="snoozed"><span class="nav-icon">◷</span> Snoozed</button>
+        <button class="nav-item" data-view="sent"><span class="nav-icon">↗</span> Sent</button>
+        <button class="nav-item" data-view="drafts"><span class="nav-icon">▧</span> Drafts</button>
+        <button class="nav-item" data-view="archive"><span class="nav-icon">▱</span> Archive</button>
+      </nav>
+      <div class="nav-label label-spaced">CATEGORIES</div>
+      <nav class="nav-list" aria-label="Email categories">
+        <button class="nav-item category-item" data-category="Work"><span class="category-dot work"></span> Work</button>
+        <button class="nav-item category-item" data-category="Personal"><span class="category-dot personal"></span> Personal</button>
+        <button class="nav-item category-item" data-category="Finance"><span class="category-dot finance"></span> Finance</button>
+        <button class="nav-item category-item" data-category="Newsletters"><span class="category-dot newsletter"></span> Newsletters</button>
+        <button class="nav-item category-item" data-category="Shopping"><span class="category-dot shopping"></span> Shopping</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-card">
+          <div class="storage-icon">✳</div>
+          <div><strong>AI is looking out for you</strong><p>Low-risk emails are organised automatically.</p></div>
+        </div>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span> Settings</button>
+        <div class="profile-row"><div class="avatar user-avatar">LB</div><div><strong>Lionel's workspace</strong><small>Personal account</small></div><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="viewTitle">Smart inbox</strong></div>
+        <div class="top-actions">
+          <div class="provider-pills"><span class="provider-dot gmail"></span> Gmail <span class="provider-dot outlook"></span> Outlook <span class="provider-dot yahoo"></span> Yahoo</div>
+          <button class="icon-btn" id="helpBtn" aria-label="Help">?</button>
+          <button class="avatar user-avatar top-avatar" aria-label="Profile">LB</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="page-heading">
+          <div><div class="eyebrow" id="eyebrow">TUESDAY, 26 DECEMBER</div><h1 id="pageTitle">Good morning, Lionel<span class="wave">.</span></h1><p id="pageSubtitle">Here's what deserves your attention today.</p></div>
+          <button class="primary-btn" id="briefBtn"><span>✦</span> Generate daily brief</button>
+        </div>
+
+        <section class="brief-card" id="briefCard">
+          <div class="brief-symbol">✦</div>
+          <div class="brief-copy"><div class="brief-title">Your inbox at a glance <span class="ai-tag">SORTIVA AI</span></div><p>You have <strong>3 conversations worth your attention</strong>, 2 follow-ups to consider, and 4 newsletters neatly grouped away.</p></div>
+          <button class="text-btn" id="readBrief">View briefing <span>→</span></button>
+        </section>
+
+        <div class="stats-row">
+          <div class="stat-card"><span class="stat-label">Unread messages</span><strong id="unreadStat">8</strong><span class="stat-foot"><i class="green-dot"></i> Across connected inboxes</span></div>
+          <div class="stat-card"><span class="stat-label">Need your reply</span><strong id="replyStat">3</strong><span class="stat-foot">Suggested follow-ups</span></div>
+          <div class="stat-card"><span class="stat-label">Organised today</span><strong>24</strong><span class="stat-foot"><i class="green-dot"></i> Sorted by your rules</span></div>
+          <div class="stat-card"><span class="stat-label">Time saved</span><strong>36<span class="stat-unit"> min</span></strong><span class="stat-foot">Estimated this week</span></div>
+        </div>
+
+        <section class="inbox-panel">
+          <div class="inbox-toolbar">
+            <div><h2 id="listHeading">Your messages</h2><p id="listSubheading">A clear view of what matters.</p></div>
+            <div class="toolbar-actions">
+              <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search emails..." /></label>
+              <button class="filter-btn" id="filterBtn">☷ <span>Filter</span></button>
+            </div>
+          </div>
+          <div class="filter-strip" id="filterStrip">
+            <button class="filter-chip selected" data-filter="all">All mail</button>
+            <button class="filter-chip" data-filter="unread">Unread</button>
+            <button class="filter-chip" data-filter="needs-reply">Needs reply</button>
+            <button class="filter-chip" data-filter="attachments">Attachments</button>
+          </div>
+          <div class="bulk-bar" id="bulkBar"><span id="selectedCount">0 selected</span><button data-bulk="read">Mark read</button><button data-bulk="archive">Archive</button><button data-bulk="clear">Cancel</button></div>
+          <div class="email-list" id="emailList" aria-live="polite"></div>
+          <div class="empty-state hidden" id="emptyState"><div>✉</div><h3>All clear</h3><p>No messages match this view.</p></div>
+          <div class="list-footer"><span id="listCount">Showing 6 of 6 messages</span><span>Last synced just now <i class="green-dot"></i></span></div>
+        </section>
+        <footer class="footer-note">SORTIVA <span>·</span> A calmer way to manage email</footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-icon">✦</div><div class="eyebrow">SORTIVA INTELLIGENCE</div>
+      <h2 id="modalTitle">Your daily briefing</h2>
+      <div id="modalBody" class="modal-body"></div>
+      <button class="primary-btn modal-done" id="modalDone">Got it</button>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
